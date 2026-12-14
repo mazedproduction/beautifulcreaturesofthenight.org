@@ -1,0 +1,18 @@
+/* BCOTN v135 — sampled directly from the reference screenshot's green SUPPORT rectangle.
+   Sample median RGB(211,230,98) = #D3E662. Apply consistently across all languages. */
+:root{--bc-ref-lime:#d3e662;--bc-lime:#d3e662}
+html body .site-header .links a.support-nav,
+html body .site-header.is-compact .links a.support-nav,
+html body .links .support-nav,
+html body .mobile-panel a.mobile-support,
+html body .header-support{
+ background-color:#d3e662!important;
+ background-image:none!important;
+ color:#391665!important;
+ -webkit-text-fill-color:#391665!important;
+ text-transform:uppercase!important;
+ font-variant-caps:normal!important;
+}
+html body .site-header .links a.support-nav:hover,
+html body .site-header.is-compact .links a.support-nav:hover,
+html body .mobile-panel a.mobile-support:hover{background-color:#d3e662!important}
