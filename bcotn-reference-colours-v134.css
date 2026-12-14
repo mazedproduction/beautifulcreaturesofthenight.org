@@ -1,0 +1,30 @@
+/* BCOTN v134 — colours sampled from user's supplied homepage reference.
+   ONLY colour styling: no geometry, typography, content, layout or image changes. */
+:root{--bc-ink:#391665;--bc-ref-ink:#391665;--bc-paper:#f3eaf1;--bc-ref-paper:#f3eaf1;--bc-lavender:#f0cbf7;--bc-ref-lavender:#f0cbf7;--bc-ref-blue:#d7deff;--bc-ref-pink:#ed48b2;--bc-pink:#ed48b2;--bc-ref-lime:#d3e565;--bc-line:rgba(57,22,101,.29)}
+html,html:has(body.page-home){background-color:#f3eaf1!important}
+html body,html body.page-home,html body:not(.page-home){color:#391665!important;background-color:#f3eaf1!important;background-image:linear-gradient(rgba(242,232,240,.74),rgba(242,232,240,.74)),url('/bcotn-paper-reference-v122.svg')!important;background-size:100% 100%,256px 256px!important;background-repeat:no-repeat,repeat!important;background-position:center,0 0!important;background-blend-mode:normal,normal!important}
+html body :is(.site-header,.site-header.is-compact,.page-hero,.section,.section.alt,.section.pink,.section.night,.cta,.footer){background-color:transparent!important;background-image:none!important}
+html body :is(h1,h2,h3,h4,p,.kicker,.intro,.body-copy,.section-title,.num,.profile-role,.profile-bio,.fact,.legal){color:#391665!important;-webkit-text-fill-color:#391665!important}
+html body :is(.site-header,.site-header.is-compact) :is(.links a,.lang-toggle,.menu-button),html body :is(.footer,.mobile-panel) a,html body :is(.text-link,.bcotn-arrow,.bcotn-upcoming-row,.bcotn-upcoming-header a){color:#391665!important;-webkit-text-fill-color:#391665!important}
+html body.page-home .home-hero :is(h1,p),html body.page-home .bcotn-feature p,html body.page-home .bcotn-upcoming-header h2{color:#391665!important;-webkit-text-fill-color:#391665!important}
+html body .site-header .brand img,html body .site-header.is-compact .brand img{filter:brightness(0) saturate(100%) invert(13%) sepia(54%) saturate(2242%) hue-rotate(247deg) brightness(87%) contrast(100%)!important}
+html body.page-home .bcotn-feature h2{color:#391665!important;-webkit-text-fill-color:#391665!important;background:#f0cbf7!important}
+html body.page-home .bcotn-feature:nth-child(1) h2{background:#f0cbf7!important}
+html body.page-home .bcotn-feature:nth-child(2) h2{background:#d7deff!important}
+html body.page-home .bcotn-feature:nth-child(3) h2{background:#e8cafa!important}
+html body.page-home .bcotn-feature:nth-child(4) h2{background:#d0d0fc!important}
+html body.page-home .bcotn-feature:nth-child(5) h2{background:#f8c5ef!important}
+html body .links .support-nav,html body .site-header.is-compact .links .support-nav,html body .mobile-panel .mobile-support{background:#d3e565!important;color:#391665!important;-webkit-text-fill-color:#391665!important}
+html body .links .support-nav:hover,html body .mobile-panel .mobile-support:hover{background:#f0cbf7!important}
+html body .button,html body.page-home .home-hero .hero-actions .button{color:#391665!important;-webkit-text-fill-color:#391665!important;border-color:#391665!important}
+html body.page-home .home-hero h1::after{background:#ed48b2!important}
+html body.page-home .bcotn-feature .bcotn-arrow{border-color:#391665!important}
+html body.page-home .bcotn-upcoming{border-top-color:rgba(57,22,101,.5)!important}
+html body.page-home .bcotn-upcoming-body{background:linear-gradient(100deg,rgba(204,218,255,.92) 0%,rgba(226,205,252,.73) 45%,rgba(248,180,236,.93) 100%)!important}
+html body.page-home .bcotn-upcoming-art{background:linear-gradient(110deg,#cbdcff 0%,#d1d6fa 42%,#eac6f2 100%)!important}
+html body.page-home .bcotn-upcoming-row{border-bottom-color:rgba(57,22,101,.27)!important}
+html body.page-home .bcotn-upcoming-date{border-right-color:rgba(57,22,101,.34)!important}
+html body :is(.mobile-panel.open,.lang-menu){background-color:#f3eaf1!important}
+html body .mobile-panel.open{background-image:linear-gradient(rgba(242,232,240,.74),rgba(242,232,240,.74)),url('/bcotn-paper-reference-v122.svg')!important;background-size:100% 100%,256px 256px!important;background-repeat:no-repeat,repeat!important}
+html body .lang-menu button{color:#391665!important;-webkit-text-fill-color:#391665!important}
+html body .lang-menu button:hover,html body .lang-menu button.active{background:#f0cbf7!important}
