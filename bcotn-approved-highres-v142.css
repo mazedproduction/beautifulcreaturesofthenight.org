@@ -1,0 +1,16 @@
+/* V142 — genuine 1814 × 867 high-resolution source, not a rescaled 900-pixel export.
+   Preserve the approved photograph and paper background. */
+html body.page-home .home-hero-visual::before,
+html body.page-home .home-hero-visual::after{
+  content:none!important;display:none!important;
+}
+html body.page-home .home-hero-visual{
+  aspect-ratio:1814 / 867!important;
+  height:auto!important;min-height:0!important;
+}
+html body.page-home .home-hero-visual > img{
+  width:100%!important;height:auto!important;max-height:none!important;
+  min-height:0!important;aspect-ratio:1814 / 867!important;
+  image-rendering:auto!important;
+  filter:none!important;transform:none!important;
+}
