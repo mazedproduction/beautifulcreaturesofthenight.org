@@ -100,6 +100,21 @@ const addedTranslations={
   'Lucid Dreams — Film & Dialogue':{fr:'Lucid Dreams — Film et dialogue',es:'Lucid Dreams — Cine y diálogo'},
   'Cultural Exchange — Paris × Mexico City':{fr:'Échange culturel — Paris × Mexico',es:'Intercambio cultural — París × Ciudad de México'}
 };
+
+/* Editorial consistency — supplemental EN/FR/ES equivalents, official project names retained. */
+Object.assign(addedTranslations,{
+  'Explore':{fr:'Explorer',es:'Explorar'},
+  'Selected projects':{fr:'Projets sélectionnés',es:'Proyectos seleccionados'},
+  'Artist and community portraits, voices and stories that inspire.':{fr:'Portraits d’artistes et de communautés, voix et récits inspirants.',es:'Retratos de artistas y comunidades, voces e historias inspiradoras.'},
+  'Date TBA':{fr:'Date à confirmer',es:'Fecha por confirmar'},
+  'View project →':{fr:'Voir le projet →',es:'Ver el proyecto →'},
+  'Our Definitions':{fr:'Nos définitions',es:'Nuestras definiciones'},
+  'Contact':{fr:'Contact',es:'Contacto'},
+  'Lucid Dreams':{fr:'Lucid Dreams',es:'Lucid Dreams'},
+  'Identity & Name Change Rights':{fr:'Identity & Name Change Rights',es:'Identity & Name Change Rights'},
+  '#GOSHSAVETHEDOLLS':{fr:'#GOSHSAVETHEDOLLS',es:'#GOSHSAVETHEDOLLS'}
+});
+
 const originalNodes=new Map();
 function remember(){
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
