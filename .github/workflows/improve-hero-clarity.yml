@@ -1,0 +1,33 @@
+name: Improve BCOTN homepage artwork clarity
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/improve-hero-clarity.yml'
+permissions:
+  contents: write
+jobs:
+  sharpen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --quiet Pillow
+      - run: python3 scripts/improve_hero_clarity.py
+      - name: Swap image only, preserve page design
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('index.html')
+          s=p.read_text()
+          old='<img src="/bcotn-approved-composition-v140.png" alt="" width="900" height="430"'
+          assert old in s, "Page no longer uses the expected approved composite"
+          s=s.replace(old,'<img src="/bcotn-approved-composition-v141.png" alt="" width="1814" height="867"')
+          p.write_text(s)
+          PY
+      - name: Commit and trigger Pages publication
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html bcotn-approved-composition-v141.png
+          git commit -m "Enhance BCOTN approved hero clarity for Retina screens"
+          git push origin HEAD:main
