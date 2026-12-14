@@ -1,0 +1,7 @@
+/* v137 — make the EXISTING colour rectangles visibly photographic and grainy, as in the supplied crop. No statue or layout changes. */
+html body.page-home .home-hero-visual::before{
+ background-image:url("/bcotn-statue-backdrop-v137.svg")!important;
+ background-repeat:no-repeat!important;
+ background-position:center center!important;
+ background-size:100% 100%!important;
+}

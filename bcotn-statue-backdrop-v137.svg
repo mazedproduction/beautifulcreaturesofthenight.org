@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="792" viewBox="0 0 810 396" role="img" aria-label="Photographic painted gradient rectangles: icy blue, violet, and pink">
+ <defs>
+  <!-- Sampled from the supplied image of the statue's background, 14 December. -->
+  <linearGradient id="paint" x1="0" y1=".28" x2="1" y2=".76">
+   <stop offset="0" stop-color="#dcd5f7"/>
+   <stop offset=".18" stop-color="#c1b7f8"/>
+   <stop offset=".38" stop-color="#a88ae9"/>
+   <stop offset=".61" stop-color="#9d66c7"/>
+   <stop offset=".78" stop-color="#c86bd4"/>
+   <stop offset="1" stop-color="#ec96db"/>
+  </linearGradient>
+  <radialGradient id="violet-wash" cx=".49" cy=".16" r=".75">
+   <stop offset="0" stop-color="#9156d2" stop-opacity=".42"/>
+   <stop offset=".56" stop-color="#b58ae9" stop-opacity=".12"/>
+   <stop offset="1" stop-color="#d7b6f4" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="pink-wash" cx="1" cy="1" r=".82">
+   <stop offset="0" stop-color="#f8a5e5" stop-opacity=".44"/>
+   <stop offset=".56" stop-color="#ee7bdc" stop-opacity=".12"/>
+   <stop offset="1" stop-color="#ee7bdc" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="ice" x1=".16" y1="0" x2=".78" y2="1">
+   <stop offset="0" stop-color="#cdd8f8"/>
+   <stop offset=".55" stop-color="#cbd6f9"/>
+   <stop offset="1" stop-color="#b7c0f6"/>
+  </linearGradient>
+  <!-- Stronger photographic grain, mimicking the visible pigment texture of the user reference.
+       The geometry, blue/violet/pink pigments, and original statue remain unchanged. -->
+  <filter id="paper-grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+   <feTurbulence type="fractalNoise" baseFrequency=".77" numOctaves="4" seed="23" stitchTiles="stitch" result="grain"/>
+   <feColorMatrix in="grain" type="saturate" values="0" result="mono"/>
+   <feComponentTransfer in="mono">
+    <feFuncR type="linear" slope="1.45" intercept="-.225"/>
+    <feFuncG type="linear" slope="1.45" intercept="-.225"/>
+    <feFuncB type="linear" slope="1.45" intercept="-.225"/>
+    <feFuncA type="linear" slope=".53"/>
+   </feComponentTransfer>
+  </filter>
+  <filter id="paint-fiber" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".115" numOctaves="3" seed="8" stitchTiles="stitch" result="fiber"/>
+    <feColorMatrix in="fiber" type="saturate" values="0" result="mono"/>
+    <feComponentTransfer in="mono">
+      <feFuncA type="linear" slope=".12"/>
+    </feComponentTransfer>
+  </filter>
+  <filter id="pigment" x="-4%" y="-8%" width="108%" height="116%">
+   <feTurbulence type="fractalNoise" baseFrequency=".018 .035" numOctaves="3" seed="17" result="waves"/>
+   <feDisplacementMap in="SourceGraphic" in2="waves" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <clipPath id="large"><rect x="59" y="105" width="676" height="245"/></clipPath>
+  <clipPath id="small"><rect x="155" y="33" width="293" height="258"/></clipPath>
+ </defs>
+ <!-- Back small icy-blue painted paper rectangle; original geometry unchanged. -->
+ <g clip-path="url(#small)">
+  <rect x="155" y="33" width="293" height="258" fill="url(#ice)"/>
+  <rect x="155" y="33" width="293" height="258" fill="#ffffff" filter="url(#paint-fiber)" style="mix-blend-mode:soft-light"/>
+  <rect x="155" y="33" width="293" height="258" fill="#ffffff" filter="url(#paper-grain)" opacity=".85" style="mix-blend-mode:soft-light"/>
+ </g>
+ <!-- Foreground long blue-violet-magenta painted gradient; crisp external edges. -->
+ <g clip-path="url(#large)">
+  <g filter="url(#pigment)">
+   <rect x="53" y="99" width="688" height="257" fill="url(#paint)"/>
+   <rect x="53" y="99" width="688" height="257" fill="url(#violet-wash)"/>
+   <rect x="53" y="99" width="688" height="257" fill="url(#pink-wash)"/>
+  </g>
+  <rect x="59" y="105" width="676" height="245" fill="#ffffff" filter="url(#paint-fiber)" style="mix-blend-mode:soft-light"/>
+  <rect x="59" y="105" width="676" height="245" fill="#ffffff" filter="url(#paper-grain)" opacity=".90" style="mix-blend-mode:soft-light"/>
+ </g>
+</svg>
