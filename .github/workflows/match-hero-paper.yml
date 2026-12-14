@@ -1,0 +1,34 @@
+name: Match BCOTN hero paper to website
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/match-hero-paper.yml'
+permissions:
+  contents: write
+jobs:
+  match-paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --quiet Pillow numpy pillow-avif-plugin
+      - name: Match original composite paper to site's background, protect original artwork
+        run: python3 scripts/match_hero_paper.py
+      - name: Replace homepage asset, preserve composition
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('index.html')
+          s=p.read_text()
+          original='/bcotn-approved-composition-v139.avif'
+          assert original in s
+          s=s.replace(original,'/bcotn-approved-composition-v140.png')
+          p.write_text(s)
+          PY
+      - name: Save and deploy
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html bcotn-approved-composition-v140.png
+          git commit -m "Match hero photograph paper background to BCOTN page colour"
+          git push origin HEAD:main
