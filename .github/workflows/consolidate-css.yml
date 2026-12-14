@@ -1,0 +1,34 @@
+name: Consolidate BCOTN CSS
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/consolidate_css.py'
+      - '.github/workflows/consolidate-css.yml'
+permissions:
+  contents: write
+concurrency:
+  group: bcotn-css-consolidation
+  cancel-in-progress: false
+jobs:
+  consolidate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout current website
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Verify and consolidate cascade-preserving CSS bundles
+        run: python3 scripts/consolidate_css.py
+      - name: Commit compiled stylesheets and updated HTML
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          if git diff --cached --quiet; then
+            echo "Stylesheets already consolidated."
+          else
+            git commit -m "Consolidate BCOTN stylesheets without changing CSS cascade"
+            git push origin HEAD:main
+          fi
