@@ -1,0 +1,11 @@
+/* BCOTN v138: photographic-pixel reconstruction of the user-supplied reference.
+   ONLY the backdrop layer changes. The original statue PNG, its size,
+   positioning, navigation, text, logo and other design remain untouched. */
+html body.page-home .home-hero-visual::before{
+  content:""!important;
+  display:block!important;
+  background-image:url("/bcotn-reference-blocks-v138.webp")!important;
+  background-repeat:no-repeat!important;
+  background-position:center center!important;
+  background-size:100% 100%!important;
+}
